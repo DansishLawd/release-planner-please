@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rollout Calendar · Indie Label (v2 root6)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="dot"></div>
+      <span>Rollout Calendar</span>
+      <span class="brand-sub">— Indie Label</span>
+    </div>
+    <div class="actions">
+      <button id="btn-export-ics" class="btn">Export .ics</button>
+      <button id="btn-export-csv" class="btn">Export CSV (Google)</button>
+      <button id="btn-new-project" class="btn primary">New Project</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-head">Projects</div>
+      <div id="projects-list" class="projects"></div>
+      <div class="sidebar-foot">
+        <button id="btn-import" class="btn small">Import Backup</button>
+        <button id="btn-export-backup" class="btn small">Backup JSON</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <div class="view-switch">
+          <button data-view="calendar" class="tab active">Calendar</button>
+          <button data-view="board" class="tab">Board</button>
+          <button data-view="timeline" class="tab">Timeline</button>
+        </div>
+        <div class="filters">
+          <label class="inline">
+            <span>Status</span>
+            <select id="filter-status">
+              <option value="all">All</option>
+              <option value="todo">To Do</option>
+              <option value="progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label class="inline">
+            <span>Category</span>
+            <select id="filter-category">
+              <option value="all">All</option>
+            </select>
+          </label>
+          <input id="search" class="input" placeholder="Search tasks..." />
+        </div>
+      </div>
+
+      <!-- CALENDAR VIEW -->
+      <section id="calendar-view" class="panel">
+        <div class="calendar-head">
+          <button id="cal-prev" class="btn small">‹</button>
+          <div id="cal-title" class="cal-title"></div>
+          <button id="cal-next" class="btn small">›</button>
+          <div class="spacer"></div>
+          <button id="btn-add-task" class="btn small">+ Task</button>
+        </div>
+        <div class="cal-weekdays">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </section>
+
+      <!-- BOARD VIEW -->
+      <section id="board-view" class="panel hidden">
+        <div class="board">
+          <div class="column" data-col="todo">
+            <div class="col-head">To Do</div>
+            <div class="col-body" id="col-todo"></div>
+          </div>
+          <div class="column" data-col="progress">
+            <div class="col-head">In Progress</div>
+            <div class="col-body" id="col-progress"></div>
+          </div>
+          <div class="column" data-col="done">
+            <div class="col-head">Done</div>
+            <div class="col-body" id="col-done"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMELINE VIEW -->
+      <section id="timeline-view" class="panel hidden">
+        <div id="timeline-list" class="timeline"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- NEW PROJECT MODAL -->
+  <dialog id="project-modal" class="modal">
+    <form id="project-form" class="modal-card" novalidate>
+      <h3>New Project</h3>
+      <label>Project name<input name="name" placeholder="e.g., Artist – Single Title" /></label>
+      <label>Type
+        <select name="type">
+          <option value="single">Single</option>
+          <option value="ep">EP</option>
+          <option value="album">Album</option>
+        </select>
+      </label>
+      <label>Release date<input type="date" name="releaseDate" /></label>
+      <div class="modal-actions">
+        <button id="cancel-project" type="button" class="btn">Cancel</button>
+        <button id="create-project" type="submit" class="btn primary">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- TASK MODAL -->
+  <dialog id="task-modal" class="modal">
+    <form id="task-form" class="modal-card" novalidate>
+      <h3 id="task-modal-title">New Task</h3>
+      <input type="hidden" name="id" />
+      <label>Title<input name="title" /></label>
+      <label>Due date<input type="date" name="dueDate" /></label>
+      <label>Category
+        <select name="category" id="task-category"></select>
+      </label>
+      <label>Status
+        <select name="status">
+          <option value="todo">To Do</option>
+          <option value="progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+      </label>
+      <label>Details<textarea name="details" rows="4" placeholder="Optional notes..."></textarea></label>
+      <div class="modal-actions">
+        <button id="cancel-task" type="button" class="btn">Cancel</button>
+        <div class="right">
+          <button id="delete-task" class="btn danger">Delete</button>
+          <button id="save-task" type="submit" class="btn primary">Save</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <input id="file-input" type="file" accept="application/json" hidden />
+
+  <footer class="foot">© <span id="year"></span> Indie Rollout</footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
